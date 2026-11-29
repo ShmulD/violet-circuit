@@ -1,4 +1,4 @@
-import type { EngineInterface, Register, ThemeMessageRule, ThemeSetArgs, ThemeSound, ThemeStyle } from 'claude-code'
+import type { EngineInterface, Register, ThemeMessageRule, ThemeSetArgs, ThemeStyle } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 import { SCENE } from './scene.js'
@@ -145,19 +145,6 @@ const STYLE: ThemeStyle = {
   },
 }
 
-// Short, soft cues only. No background hum while Claude works.
-const SOUND: ThemeSound = {
-  cues: {
-    send: { layers: [{ wave: 'sine', notes: ['A4'], glide: 12, gain: 0.25, release: 0.18 }] },
-    tool: { layers: [{ wave: 'triangle', notes: ['E6'], gain: 0.08, release: 0.04 }] },
-    compact: { layers: [{ wave: 'pink', gain: 0.15, release: 0.6, filter: { type: 'bandpass', hz: 3000, to: 300 } }] },
-    done: { reverb: 0.35, layers: [{ wave: 'bell', notes: ['A5', 'C#6', 'E6'], step: 0.08, gain: 0.22, release: 0.9 }] },
-    ask: { layers: [{ wave: 'sine', notes: ['E5', 'A5'], step: 0.12, gain: 0.22, release: 0.3 }] },
-    error: { layers: [{ wave: 'saw', notes: ['A3'], glide: -7, gain: 0.12, release: 0.35, filter: { type: 'lowpass', hz: 900 } }] },
-    click: { layers: [{ wave: 'bell', notes: ['A4', 'B4', 'C#5', 'E5', 'F#5', 'A5'], gain: 0.12, release: 0.5 }] },
-  },
-}
-
 type Mode = 'auto' | 'light' | 'dark'
 
 const MODE_KEY = 'mode'
@@ -185,7 +172,7 @@ async function apply($: EngineInterface, mode: Mode): Promise<void> {
   const base = look(mode)
   let set
   try {
-    set = await $.theme.set({ ...base, style: STYLE, sound: SOUND })
+    set = await $.theme.set({ ...base, style: STYLE })
   } catch (error) {
     $.ui.log(String(error))
     try {
