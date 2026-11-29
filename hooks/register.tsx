@@ -145,17 +145,8 @@ const STYLE: ThemeStyle = {
   },
 }
 
-// Low synth hum, faint static and rare data blips. Cues are short and soft.
+// Short, soft cues only. No background hum while Claude works.
 const SOUND: ThemeSound = {
-  ambience: {
-    reverb: 0.45,
-    layers: [
-      { wave: 'sine', drone: true, notes: ['A1', 'E2'], gain: 0.22, filter: { type: 'lowpass', hz: 300, to: 520 } },
-      { wave: 'saw', drone: true, notes: ['A2'], gain: 0.05, filter: { type: 'lowpass', hz: 400, to: 900 }, tremolo: { hz: 0.12, depth: 0.5 } },
-      { wave: 'brown', drone: true, gain: 0.06, filter: { type: 'lowpass', hz: 600 } },
-      { wave: 'bell', scatter: 0.08, notes: ['E6', 'B6', 'F#6', 'C#7'], gain: 0.07, release: 1.2, pan: 0.4 },
-    ],
-  },
   cues: {
     send: { layers: [{ wave: 'sine', notes: ['A4'], glide: 12, gain: 0.25, release: 0.18 }] },
     tool: { layers: [{ wave: 'triangle', notes: ['E6'], gain: 0.08, release: 0.04 }] },

@@ -8,7 +8,7 @@ A neon violet tech theme for the Claude Code desktop app, in a dark mode and a l
 - **Palette:** every surface, text and border in violet, with a neon purple accent and a cyan secondary. Red, green and amber keep their meaning for errors, success and warnings.
 - **Live backdrop:** a receding neon grid floor, a breathing horizon line, circuit traces in the corners carrying data pulses, slowly turning rings and drifting motes, all behind frosted dark glass so the text stays readable.
 - **Messages:** your messages sit in chamfered cards with a neon outline and corner brackets; replies get a dark card with a violet edge bar; headings in a spaced mono face; tool rows in the code font.
-- **Sound:** an optional low synth hum with rare data blips, plus short cues for send, done, ask and error. It plays only after you press the speaker in the session's title bar.
+- **Sound:** short soft cues for send, done, ask and error, with no background hum while Claude works. They play only after you press the speaker in the session's title bar.
 
 Respects reduced motion: the scene holds still with every part in a resting place.
 
