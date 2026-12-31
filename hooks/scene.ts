@@ -32,7 +32,7 @@ function rows(): string {
 function motes(): string {
   const r = rand(7)
   const out: string[] = []
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 18; i++) {
     const x = Math.round(r() * 1600)
     const y = Math.round(r() * 1000)
     const size = (0.8 + r() * 2.2).toFixed(1)
@@ -84,7 +84,6 @@ svg{--g0:#2a1055;--g1:#120926;--g2:#07040f;--side:#6d28d9;--sideo:.35;--cyo:.12;
 .sd{stop-color:var(--side);stop-opacity:var(--sideo)}.sd0{stop-color:var(--side);stop-opacity:0}
 .cyg{stop-color:#22d3ee;stop-opacity:var(--cyo)}.cyg0{stop-color:#22d3ee;stop-opacity:0}
 .hzm{stop-color:var(--hz)}.hze{stop-color:var(--hz2);stop-opacity:0}
-.scm{stop-color:var(--scan);stop-opacity:.05}.sce{stop-color:var(--scan);stop-opacity:0}
 .dot{fill:var(--dot);opacity:.45}
 .wire{fill:none;stroke:var(--wire);stroke-width:1.5}
 .pulse{fill:none;stroke:var(--pv);stroke-width:2;stroke-linecap:round;stroke-dasharray:40 900;stroke-dashoffset:940;opacity:.85;animation:flow 9s linear infinite}
@@ -102,13 +101,11 @@ svg{--g0:#2a1055;--g1:#120926;--g2:#07040f;--side:#6d28d9;--sideo:.35;--cyo:.12;
 .rg3{fill:none;stroke:var(--r3);stroke-width:1.2;opacity:.7}
 .mote{opacity:.55;animation-name:rise;animation-timing-function:linear;animation-iteration-count:infinite}
 .mv{fill:var(--pv)}.mc{fill:var(--pc)}
-.scan{animation:scan 16s linear infinite}
 @keyframes flow{to{stroke-dashoffset:0}}
 @keyframes roll{to{transform:translateY(40px)}}
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:.9}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.6}85%{opacity:.6}100%{transform:translateY(-260px);opacity:0}}
-@keyframes scan{0%{transform:translateY(-120px)}100%{transform:translateY(1120px)}}
 @media (prefers-reduced-motion: reduce){.pulse{stroke-dashoffset:470}}
 </style>
 <defs>
@@ -120,7 +117,6 @@ svg{--g0:#2a1055;--g1:#120926;--g2:#07040f;--side:#6d28d9;--sideo:.35;--cyo:.12;
 </linearGradient>
 <mask id="gridMask"><rect x="0" y="640" width="1600" height="360" fill="url(#fadeGrid)"/></mask>
 <linearGradient id="horizonLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="hze"/><stop offset=".5" class="hzm"/><stop offset="1" class="hze"/></linearGradient>
-<linearGradient id="scanBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sce"/><stop offset=".5" class="scm"/><stop offset="1" class="sce"/></linearGradient>
 <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dot"/></pattern>
 </defs>
 <!-- ground -->
@@ -150,6 +146,4 @@ ${traces(TRACE_BR, 'cy')}
 ${nodes([[420, 180], [150, 420], [520, 90], [360, 80], [120, 560], [1220, 800], [1470, 560], [1100, 910], [1240, 920]])}
 <!-- motes -->
 <g>${motes()}</g>
-<!-- scan band -->
-<rect class="scan" x="0" y="0" width="1600" height="120" fill="url(#scanBand)"/>
 </svg>`

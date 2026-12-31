@@ -158,8 +158,10 @@ const MODE_NAME: Record<Mode, string> = {
 function look(mode: Mode): ThemeSetArgs {
   return {
     colors: theme,
+    // Desktop permanently drops a scene that was playing when its GPU process crashed.
+    // If the backdrop vanishes, change this scene name and the drawing to bring it back.
     // The glass takes each mode's own panel color, so it suits light and dark.
-    backdrop: { scene: 'violet-circuit', glass: { blur: 22, opacity: 0.72 } },
+    backdrop: { scene: 'violet-circuit-v2', glass: { blur: 22, opacity: 0.72 } },
     ...(mode === 'auto' ? {} : { overrideColorScheme: mode }),
   }
 }
